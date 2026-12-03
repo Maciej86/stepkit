@@ -160,9 +160,11 @@ Czytasz `../dalej/references/document-templates.md` (wzór `SPEC-GENERAL.md`) i 
 („Baza danych”, „Archiwum”, „Historia zmian”, „Wzorce opcjonalne”, „API i bezpieczeństwo”, „Wzorce dziedzin”) oraz
 pliki z `../dalej/references/domains/` dla planowanych modułów (np. `warehouse.md`, bo poziomy miejsc zmieniają
 tabele). W tabeli „Moduły i kolejność” wpisz każdemu modułowi kolumnę „Wzorce” (np. Magazyn: `documents, warehouse`;
-moduł bez pasującego pliku: `—`). **Mapa dostępu**
-(sekcja w `SPEC-GENERAL.md`): strony i podstrony każdej części z tym, kto ma do nich dostęp, według „Dostęp” w
-`OVERVIEW.md`; publiczne tylko to, co ustalono jako publiczne. Projekt bazy z tabelą relacji i regułą przy
+moduł bez pasującego pliku: `—`). **Role i dostęp** (wzory w `document-templates.md`, „`docs/ROLES.md`, `docs/API.md`,
+`docs/COMPONENTS.md`”): w `docs/ROLES.md` każda rola z wywiadu (kto to, ekran startowy, menu, zakres danych; bez
+wierszy modułów), w `docs/API.md` sekcja „Strony” (strony i podstrony każdej części z tym, kto ma do nich dostęp,
+według „Dostęp” w `OVERVIEW.md`) i „Publiczne” (trasy z szablonu i te, które ustalono jako publiczne).
+`docs/COMPONENTS.md` zostaje z szablonu. Projekt bazy z tabelą relacji i regułą przy
 usunięciu dla każdej z nich, lista danych z archiwum, zakres historii zmian. Gdy historia jest włączona, **tylko zapisz
 w specu**, że moduł Logowanie doda tabelę `activity_log` zaraz po `users` (ma klucz obcy do `users`, więc wcześniej
 migracja by się nie udała).

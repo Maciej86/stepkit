@@ -23,7 +23,7 @@ wniosków ani opisu, co zrobiłeś. Bez narzędzia Agent przechodzisz listę sam
    w makiecie tego modułu, nie zostaje kopia. Przy każdym nowym komponencie jest „Porównane z: …”, a recenzent sam
    otwiera wymienione pliki i szuka podobnych po wyglądzie. Test zasad 15 zielony, a każde `rule-ok: tylko
    w aplikacji` ma prawdziwy powód (makieta naprawdę nie pokazuje tego elementu).
-5. **Dokumenty.** `STATUS.md` (etap, decyzje), Mapa dostępu w `SPEC-GENERAL.md`, `FIXES.md` (błędy odłożone
+5. **Dokumenty.** `STATUS.md` (etap, decyzje), tabela „API” w `SPEC.md` zgodna z trasami w kodzie, `FIXES.md` (błędy odłożone
    w trakcie są zapisane), `TESTS.md` (próby nadużyć z wynikiem). W `shared/locales` nie ma nieużywanych kluczy
    tego modułu.
 6. **Na koniec** `npm run check` i `npm run test:e2e` zielone po wszystkich poprawkach.

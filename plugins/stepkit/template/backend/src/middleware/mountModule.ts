@@ -13,8 +13,12 @@ export const mountModule = (api: Router, key: string, routes: Router, roles?: Ro
     throw new Error(`mountModule: moduł "${key}" nie ma pozycji w navigation.config.ts ani podanych ról`);
   }
   mountedModules.set(key, allowed);
+  mountedRouters.set(key, routes);
   api.use(`/${key}`, requireRole(...allowed), routes);
 };
 
 /** Moduły podpięte przez mountModule z ich rolami; test routeProtection.test.ts sprawdza na nich 401 i 403. */
 export const mountedModules = new Map<string, Role[]>();
+
+/** Routery modułów podpiętych przez mountModule; test docs.test.ts porównuje ich trasy z docs/API.md. */
+export const mountedRouters = new Map<string, Router>();

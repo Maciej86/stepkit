@@ -6,7 +6,7 @@ pracownikiem, który chce zobaczyć więcej, niż mu wolno, klientem innej firmy
 udowodnić, że moduł **nie** działa prawidłowo. Każda próba staje się testem automatycznym w bloku
 `describe('abuse', …)` w testach tras modułu. Zostaje w projekcie i pilnuje, żeby kolejne zmiany niczego nie zepsuły.
 
-Próby wybierasz ze specu modułu (role, „Mapa dostępu”, statusy, reguły) i z list w plikach z kolumny „Wzorce”.
+Próby wybierasz ze specu modułu (role, tabela API, statusy, reguły), z „Zakresu danych” ról w `docs/ROLES.md` i z list w plikach z kolumny „Wzorce”.
 Pomijasz tylko to, czego moduł nie ma (np. statusów).
 
 ## Co próbujesz
@@ -44,14 +44,15 @@ listy wyżej). Potem sprawdź punkty 1–3 **między modułami**: dane jednego m
 
 ### Przegląd tras
 
-Zanim wgrasz aplikację na serwer, zrób spis wszystkich tras API z kodu: `backend/src/app.ts` (trasy przed
-`api.use(requireAuth)` i każde `mountModule`) oraz każdy `*.routes.ts`. Porównaj spis z „Mapą dostępu”
-w `SPEC-GENERAL.md` w obie strony:
+Zanim wgrasz aplikację na serwer, zrób spis tras API z kodu: `backend/src/app.ts` (trasy przed
+`api.use(requireAuth)` i każde `mountModule`) oraz każdy `*.routes.ts`. Trasy modułów z `mountModule` porównuje
+z `docs/API.md` sam `docs.test.ts`; Ty porównujesz w obie strony trasy **publiczne** z sekcją „Publiczne”:
 
-1. **Każda trasa jest w Mapie.** Trasa, której tam nie ma, to błąd: dopisz ją do Mapy (publiczną tylko po zgodzie
-   użytkownika) albo ją usuń.
-2. **Każdy wiersz Mapy ma trasę.** Wiersz bez trasy usuń z Mapy.
-3. **Trasy publiczne** (przed `requireAuth`): każda ma powód w Mapie, limit prób i `validateBody` przy zapisie. Nie
+1. **Każda trasa publiczna jest w „Publiczne”.** Trasa, której tam nie ma, to błąd: dopisz ją (tylko po zgodzie
+   użytkownika) albo ją usuń. Trasa za logowaniem podpięta bez `mountModule` (`docs.test.ts` jej nie widzi) też
+   musi mieć wiersz w `API.md`.
+2. **Każdy wiersz „Publiczne” ma trasę.** Wiersz bez trasy usuń.
+3. **Trasy publiczne** (przed `requireAuth`): każda ma powód w `API.md`, limit prób i `validateBody` przy zapisie. Nie
    zwraca danych, które wymagają logowania (np. listy użytkowników, adresów e-mail, rekordów innych firm).
 4. **Trasy za logowaniem:** każda ma w testach 401 bez logowania i 403 dla złej roli. Trasa węższa niż moduł
    (`requireRole`) ma test 403 dla roli, która widzi moduł, ale nie tę trasę.

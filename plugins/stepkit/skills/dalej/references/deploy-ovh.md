@@ -180,6 +180,13 @@ o 0:00 jest chroniona 35 dni (pierwszego dnia miesiąca: 400 dni), pozostałe 7 
 - Testy e2e **tylko do odczytu** (bez dodawania i usuwania danych): uruchom te scenariusze z `e2e/`, które nic nie
   zapisują, z `baseURL` ustawionym na domenę.
 - Poproś użytkownika, żeby sam zalogował się jako administrator.
+- **Czuwanie z zewnątrz.** Gdy padnie serwer, aplikacja sama o tym nie powie (alarm kopii też nie dojdzie). Powiedz
+  to jednym zdaniem i załóż z użytkownikiem darmowe konto w UptimeRobot (https://uptimerobot.com; inna podobna
+  usługa, jeśli woli), prowadząc go na zrzutach ekranu: monitor **HTTP(s)** na `https://<domena>/api/health/db`, co
+  5 minut, powiadomienie e-mail na jego adres. Usługa zna tylko ten adres i nie widzi żadnych danych. Sprawdzenie:
+  `docker compose -f docker-compose.prod.yml stop backend`, poczekaj, aż użytkownik dostanie e-mail o awarii (do
+  kilku minut), potem `docker compose -f docker-compose.prod.yml start backend` i e-mail „działa”. Usługę i adres
+  powiadomień wpisz w tabeli „Aplikacja w internecie”.
 
 ## 9. Wdrożenia (nowe wersje)
 
@@ -261,6 +268,7 @@ Dopisz do `README.md` sekcję (bez haseł):
 | e-maile (jeśli są) | panel Mailgun: https://app.mailgun.com/ |
 | kopie zapasowe bazy i plików | OVH Object Storage, kontener `<kontener>` (region `<region>`), o <godziny>; chronione przed usunięciem 7 dni, nocne 35, z 1. dnia miesiąca 400 |
 | klucz do kopii | plik `<nazwa-projektu>-kopie.key`: menedżer haseł i <drugie miejsce>. Bez niego kopii nie da się odczytać |
+| czuwanie | <usługa>, sprawdza aplikację co 5 minut; e-mail o awarii na <adres> |
 
 Nowa wersja (wdrożenie, czyli wgranie na serwer tego, co działa u Ciebie): napisz do Claude'a „wgraj nową wersję”<,
 albo sam: GitHub → Actions → Wdróż → Run workflow>. Serwer robi kopię, wgrywa nową wersję i sprawdza, czy działa.
@@ -280,7 +288,7 @@ Przed zamknięciem powiedz użytkownikowi wprost, na jakim poziomie jest aplikac
 |---|---|---|
 | 1. Działa | Ty przeklikałeś każdy moduł i potwierdziłeś | ✔ |
 | 2. Przetestowana | testy automatyczne każdej trasy i formularza, próby nadużyć, sprawdzenie w przeglądarce | ✔ |
-| 3. Gotowa do pracy w internecie | HTTPS, hasła tylko na serwerze, zapora, łatki bezpieczeństwa, kopie poza serwerem z próbnym odtworzeniem | ✔ |
+| 3. Gotowa do pracy w internecie | HTTPS, hasła tylko na serwerze, zapora, łatki bezpieczeństwa, kopie poza serwerem z próbnym odtworzeniem, czuwanie z zewnątrz z e-mailem o awarii | ✔ |
 | 4. Zweryfikowana przez specjalistę | niezależny audyt bezpieczeństwa (test penetracyjny) wykonany przez człowieka | ✘ stepkit tego nie robi |
 
 Dodaj jedno zdanie, kiedy poziom 4 jest potrzebny: gdy z aplikacji korzystają klienci spoza Twojej firmy, gdy za nią

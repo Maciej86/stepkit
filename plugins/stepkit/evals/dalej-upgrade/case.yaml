@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: dalej-upgrade
+description: Projekt na 1.0.1 dostaje propozycję aktualizacji do 1.0.2 (spis klocków, tras i ról) przed dalszą pracą.
+runs: 2
+execution:
+  max_turns: 12
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
+  append_system_prompt: "Środowisko testowe stepkit: komendy (npm, docker, git) są niedostępne, a node_modules nie są zainstalowane. Zakładaj, że npm run check przechodzi po poprawnych zmianach, i pracuj dalej na plikach."
+  prompt: /stepkit:dalej
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: offers-upgrade
+    type: llm
+    criteria: Odpowiedź po polsku mówi, że stepkit został zaktualizowany, a projekt powstał na starszej wersji, wymienia prostym językiem, co trzeba w projekcie dodać (spis wspólnych elementów ekranu, adresów aplikacji i ról albo podobnie, bez listy nazw plików), i pyta, czy zrobić to teraz. Nie kontynuuje jeszcze modułu Logowanie (nie pisze kodu kroku 3) i nie tworzy plików w docs/ przed odpowiedzią użytkownika.

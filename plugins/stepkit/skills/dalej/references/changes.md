@@ -40,7 +40,9 @@ Nie wiesz, który to rodzaj → zapytaj jednym pytaniem z propozycjami a/b.
 - **Drobna zmiana:**
   1. Jednym zdaniem: co zmienisz i gdzie to będzie widać. Poczekaj na „tak”.
   2. Test, który nie przechodzi; kod (makieta i aplikacja, gdy zmienia się ekran; migracja, gdy baza); `npm run check`.
-  3. Użytkownik sprawdza w przeglądarce; zmianę ustaleń dopisz do `SPEC.md` tego modułu.
+  3. Użytkownik sprawdza w przeglądarce; zmianę ustaleń dopisz do `SPEC.md` tego modułu. Gdy zmiana dotyczy klocka
+     z `common/`, trasy albo uprawnień zrobionego modułu, popraw też `docs/COMPONENTS.md`, `docs/API.md` albo
+     `docs/ROLES.md` (`document-templates.md`) i `npm run check`.
   4. Zapis „Poprawka: <co>” i `git push`. Po publikacji przypomnij o „wgraj nową wersję”.
 
   Gdy jakiś moduł jest `w toku`, dopisz ją w `docs/FIXES.md` (data, rodzaj, co jednym zdaniem, moduł, `czeka`) i zrób

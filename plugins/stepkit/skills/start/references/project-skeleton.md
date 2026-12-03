@@ -66,6 +66,7 @@ Co jest w szkielecie (żeby wiedzieć, gdzie zmieniać):
 | `backend/src/backups/`, `scripts/backup/` | kopie zapasowe poza serwerem (podpinane w module „Publikacja”) |
 | `scripts/deploy.sh`, `scripts/github-deploy.yml` | wdrożenia nowych wersji (ustawiane w module „Publikacja”) |
 | `docs/STATUS.md` | plik stanu |
+| `docs/COMPONENTS.md`, `docs/API.md`, `docs/ROLES.md` | spis klocków, tras i ról (`docs.test.ts` porównuje go z kodem) |
 
 ## Dopasowanie po wywiadzie (krok 5)
 
@@ -75,8 +76,10 @@ Według tabeli „Jak odpowiedzi zmieniają szkielet” w `interview.md`:
    i `SCREENS` oraz foldery jej ekranów startowych (`home`, `my-account`, `dashboard`) w `frontend/src/modules/`
    i `mockups/src/modules/`, a także ich pliki tekstów w `shared/locales/pl/` i importy w `shared/src/i18n.ts`.
 2. `ROLES` (identyfikatory po angielsku, np. `admin`, `employee`, `customer`), `ROLE_LABELS` (klucze
-   `common.roles.<rola>`, polskie nazwy w `common.json`), `ROLE_HOME`.
+   `common.roles.<rola>`, polskie nazwy w `common.json`), `ROLE_HOME`. W `docs/ROLES.md` sekcja na każdą rolę
+   (nagłówek z polską nazwą i kluczem, np. ``## Pracownik (`employee`)``, i `**Ekran startowy:**` z `ROLE_HOME`), sekcje ról, których nie ma, usuń;
+   resztę wypełnia krok 7.
 3. Trzy nawigacje: na tym etapie tylko pozycje ze startowymi ekranami; pełna nawigacja powstaje w makiecie (krok 6).
 4. Wzorce opcjonalne: według `../../dalej/references/code-conventions.md`.
 5. `npm run check` musi przejść (test `navigation.test.ts` pilnuje, że każda rola ma stronę domową w włączonej części
-   i każda etykieta ma polski tekst).
+   i każda etykieta ma polski tekst, a `docs.test.ts`, że `docs/ROLES.md` ma te same role i ekrany startowe).

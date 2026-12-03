@@ -1,0 +1,31 @@
+# Co nowego w stepkit
+
+Najnowsza wersja na górze. Aktualizacja pluginu w Claude Code: `/plugin marketplace update stepkit`, potem
+`/reload-plugins`. Gdy przy wersji jest „Projekt wymaga aktualizacji: tak”, przy następnym `/stepkit:dalej` Claude sam
+powie, co trzeba przenieść do Twojego projektu, i zrobi to po Twojej zgodzie.
+
+## 1.0.2
+
+- Projekt prowadzi spis tego, co już w nim jest: wspólnych elementów ekranu (do czego służą i jak ich użyć), adresów
+  aplikacji (kto ma do nich dostęp, co przyjmują i co zwracają) i ról (kto to, co widzi i co może w każdej części).
+  Claude uzupełnia go na koniec każdego modułu i czyta przed makietą i opisem następnego, więc nie buduje drugi raz
+  tego, co już działa. Test pilnuje, żeby spis zgadzał się z kodem.
+- Przy publikacji Claude pomaga ustawić darmowe czuwanie z zewnątrz: gdy aplikacja przestanie odpowiadać, dostajesz
+  e-mail.
+- Nowa lista zmian (ten plik).
+
+Projekt wymaga aktualizacji: tak
+
+## 1.0.1
+
+- Logowanie odpowiada tak samo szybko przy istniejącym i nieistniejącym koncie, więc po czasie odpowiedzi nie da się
+  sprawdzić, kto ma konto.
+- W częstych pytaniach: czym stepkit różni się od zwykłej rozmowy z Claude i jak działa w skrócie.
+
+Projekt wymaga aktualizacji: nie
+
+## 1.0.0
+
+- Publiczny start. Wersje 0.1.x były wersjami testowymi; ich historia jest w git.
+
+Projekt wymaga aktualizacji: nie

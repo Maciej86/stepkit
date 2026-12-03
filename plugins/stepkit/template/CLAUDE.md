@@ -16,7 +16,10 @@ zmienisz kod.
 - Ustalenia, które się zmieniły, dopisz do `SPEC.md` modułu (`docs/modules/<moduł>/`) albo `SPEC-GENERAL.md`.
 - Pomysł spoza bieżącej pracy: wiersz w `docs/IDEAS.md`, nie budujesz go od razu. Ustalona poprawka odłożona na po
   bieżącym module: wiersz w `docs/FIXES.md` (`czeka`); otwarte poprawki robisz przed następnym modułem.
-- Testów zasad (`conventions.test.ts`, `routeProtection.test.ts`, `colors.test.ts`, `formatting.test.ts`,
+- Spis tego, co już jest: `docs/COMPONENTS.md` (wspólne klocki), `docs/API.md` (trasy), `docs/ROLES.md` (role
+  i uprawnienia). Czytasz je przed makietą i specem nowego modułu, uzupełniasz przy zamknięciu modułu i po drobnej
+  zmianie albo poprawce, która dotyczy klocka, trasy lub uprawnień.
+- Testów zasad (`conventions.test.ts`, `routeProtection.test.ts`, `docs.test.ts`, `colors.test.ts`, `formatting.test.ts`,
   `tables.test.ts`) nie zmieniasz: czerwony = popraw kod. Wyjątek tylko komentarzem `// rule-ok: <powód>` na końcu
   linii. Plan modułu zaczyna się od szkieletu testów `it.todo` z wymagań; w gotowym module nie zostaje żadne.
 - Testy w folderze `__tests__` obok testowanych plików (np. `modules/clients/__tests__/clients.routes.test.ts`);
@@ -33,8 +36,8 @@ i z wpisem w „Bibliotekach” w `SPEC-GENERAL.md`. Wersje bibliotek podnosisz 
 ## Bezpieczeństwo
 
 - API jest domyślnie zamknięte: moduł podpinasz przez `mountModule` w `backend/src/app.ts`; publiczne są tylko adresy
-  z „Mapy dostępu” w `SPEC-GENERAL.md`. Każda nowa trasa: wiersz w Mapie dostępu i testy 401 (bez logowania)
-  i 403 (zła rola).
+  z sekcji „Publiczne” w `docs/API.md` (albo z tabeli API specu bieżącego modułu). Każda nowa trasa: testy 401 (bez
+  logowania) i 403 (zła rola), a przy zamknięciu modułu wiersz w `docs/API.md`.
 - Serwer jest jedynym źródłem prawdy: kto = `req.user`, nigdy dane z żądania; wartości wyliczane liczy serwer;
   dane wejściowe przez `validateBody(schemat zod)`, parametry list przez `validateQuery(listQuerySchema(...))`
   (sortowanie tylko po kolumnach z listy); rekordy z ograniczonym dostępem (swoje, zespołu, firmy):

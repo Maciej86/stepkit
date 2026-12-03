@@ -31,7 +31,7 @@ export const createApp = (options: AppOptions = {}) => {
 
   const api = express.Router();
 
-  // 1. Trasy PUBLICZNE (bez logowania): tylko te z „Mapy dostępu” w docs/SPEC-GENERAL.md,
+  // 1. Trasy PUBLICZNE (bez logowania): tylko te z sekcji „Publiczne” w docs/API.md,
   //    np. api.use('/auth', authPublicRoutes); formularze strony dla odwiedzających z limitem zapytań.
   api.use(healthRoutes);
   if (options.publicRoutes) api.use(options.publicRoutes);

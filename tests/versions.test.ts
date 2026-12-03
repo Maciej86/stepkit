@@ -32,6 +32,16 @@ describe('stepkit version', () => {
     expect(projectVersion(read('plugins/stepkit/skills/dalej/references/document-templates.md'))).toBe(plugin);
   });
 
+  it('has a CHANGELOG.md entry on top for the current version, with the upgrade line matching upgrades/', () => {
+    const changelog = read('CHANGELOG.md');
+    const entries = [...changelog.matchAll(/^## (\d+\.\d+\.\d+)\n([\s\S]*?)(?=^## |(?![\s\S]))/gm)];
+    expect(entries[0]?.[1]).toBe(plugin);
+    for (const [, version, body] of entries) {
+      const needs = /^Projekt wymaga aktualizacji: (tak|nie)$/m.exec(body!)?.[1];
+      expect(needs, `CHANGELOG.md ${version}`).toBe(sections.includes(version!) ? 'tak' : 'nie');
+    }
+  });
+
   it('has no upgrade file newer than the plugin', () => {
     expect(listed).not.toBe('');
     expect(compare(newestSection, plugin)).toBeLessThanOrEqual(0);
@@ -52,7 +62,7 @@ describe('stepkit version', () => {
 
   const evalDir = resolve(root, 'plugins/stepkit/evals');
   const fixtures = readdirSync(evalDir)
-    .filter((name) => !['results', 'dalej-no-status'].includes(name))
+    .filter((name) => !['results', 'dalej-no-status', 'dalej-upgrade'].includes(name))
     .map((name) => [name, read(`plugins/stepkit/evals/${name}/fixture.sh`)] as const)
     .filter(([, text]) => text.includes('docs/STATUS.md'));
 

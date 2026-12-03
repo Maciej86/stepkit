@@ -82,7 +82,7 @@ Obszary, dokładnie w tej kolejności. Przykład pod każdym to wzór, nie tekst
    a każda część danych jest dostępna tylko dla ról, które ją widzą (tak działa szablon; nie pytaj o to użytkownika).
    Gdy jest **strona dla odwiedzających z kilkoma podstronami**, ustal, co jest publiczne, a co tylko po zalogowaniu:
    zaproponuj podział (np. „Oferta, Cennik i Kontakt widzi każdy; Moje zamówienia i Faktury tylko zalogowany klient”)
-   i poproś o potwierdzenie albo poprawki. Wynik trafia do „Mapy dostępu” w specu ogólnym (krok 7).
+   i poproś o potwierdzenie albo poprawki. Wynik trafia do `docs/API.md` (sekcje „Publiczne” i „Strony”, krok 7).
 4. **Rejestracja.** a) konta zakłada administrator (polecam przy pracownikach), b) każdy zakłada konto sam (polecam
    przy klientach), c) oba.
 5. **Role i uprawnienia.** Co każda grupa widzi i może zmieniać. Przy kilku rolach zrób w głowie tabelkę rola × czynność
@@ -186,7 +186,7 @@ w `docs/IDEAS.md` ze statusem `pomysł`.
 | Obszar | Co zmieniasz |
 |---|---|
 | 1 | `AREAS` w `shared/src/navigation.config.ts`; usuń pozycje i ekrany startowe wyłączonych części |
-| 2–5 | `ROLES` i `ROLE_LABELS` (`shared/src/constants/roles.ts`, etykiety w `shared/locales/pl/common.json`), `ROLE_HOME`, trzy nawigacje |
+| 2–5 | `ROLES` i `ROLE_LABELS` (`shared/src/constants/roles.ts`, etykiety w `shared/locales/pl/common.json`), `ROLE_HOME`, trzy nawigacje; w `docs/ROLES.md` od razu sekcja na każdą rolę (nagłówek z kluczem, ekran startowy z `ROLE_HOME`), resztę uzupełnia krok 7 |
 | 6–7 | wzorce opcjonalne z `../../dalej/references/code-conventions.md` (dostęp nadawany, wiele firm) |
 | 8 | model danych w `SPEC-GENERAL.md` z regułą usuwania przy każdej relacji |
 | 11 | historia zmian: zapisz w `SPEC-GENERAL.md`; tabelę `activity_log` dodaje moduł Logowanie, jako migrację zaraz po `users` |

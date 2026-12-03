@@ -371,14 +371,15 @@ więc backend sprawdza wszystko sam, nawet jeśli formularz już to sprawdził:
   ukrywa niedostępne przyciski.
 
 - **Domyślnie zamknięte.** W `backend/src/app.ts` są dwie części: trasy publiczne (przed `api.use(requireAuth)`) i cała
-  reszta, która wymaga logowania. Publiczne są **tylko** adresy oznaczone tak w „Mapie dostępu” w `SPEC-GENERAL.md`
-  (logowanie, formularze strony dla odwiedzających); zawsze z `validateBody` i limitem zapytań (`express-rate-limit`,
+  reszta, która wymaga logowania. Publiczne są **tylko** adresy z sekcji „Publiczne” w `docs/API.md` albo z tabeli API
+  specu bieżącego modułu, oznaczone tam jako publiczne (logowanie, formularze strony dla odwiedzających); zawsze z `validateBody` i limitem zapytań (`express-rate-limit`,
   ustawienia w `backend/src/config/constants.ts`).
 - **Moduł podpinasz przez `mountModule(api, '<klucz>', <module>Routes)`** (`backend/src/middleware/mountModule.ts`):
   bierze role pozycji nawigacji o tym kluczu, więc menu i API mają te same uprawnienia. Moduł bez pozycji w nawigacji:
   role jawnie, `mountModule(api, 'email', emailRoutes, ['admin'])`. Węższe uprawnienia pojedynczej trasy („usuwa tylko
   admin”): `requireRole('admin')` przy tej trasie. Ukrycie pozycji w menu nie jest zabezpieczeniem.
-- Każda trasa modułu ma wiersz w „Mapie dostępu” (`SPEC-GENERAL.md`); `SPEC.md` modułu wymienia trasy z rolami.
+- `SPEC.md` modułu wymienia trasy z rolami (tabela „API”); przy zamknięciu modułu trafiają do `docs/API.md`
+  (`document-templates.md`), co sprawdza `docs.test.ts`.
 - **Trzy sprawdzenia przy każdej trasie:** zalogowany (`requireAuth`), rola (`mountModule` / `requireRole`) i **dostęp
   do tego rekordu**. Gdy rola widzi tylko część rekordów (swoje wnioski, zadania swojego zespołu, pojazdy swojego
   oddziału, zamówienia swojej firmy), warunek jest w samym zapytaniu SQL przy liście, odczycie po `id`, edycji,
@@ -610,6 +611,7 @@ w całości). Czerwony test zasad znaczy: popraw kod, nie test.
 |---|---|
 | `backend/src/test/conventions.test.ts` | SQL tylko z `?`; transakcje tylko przez `withTransaction`; `validateBody` przy każdej trasie zapisu; kto i jaka rola tylko z `req.user`; moduły za logowaniem tylko przez `mountModule`; w `__tests__` obok każdego `*.routes.ts` test z 401 i 403; pliki `*.test.ts(x)` tylko w `__tests__` albo `src/test/` (backend, front, shared, makiety); każdy klucz obcy z `ON DELETE`; w module `zrobiony` (według `docs/STATUS.md`) żadnego `it.todo`; funkcje tylko strzałkowe (backend, front, shared, makiety, e2e); numer z adresu tylko przez `idParam` |
 | `backend/src/test/routeProtection.test.ts` | każdy moduł z `mountModule`: bez logowania 401, rola spoza modułu 403 |
+| `backend/src/test/docs.test.ts` | gdy żaden moduł nie jest `w toku` ani `wstrzymany`: każdy plik z `frontend/src/common/` ma wiersz w `docs/COMPONENTS.md`; każda trasa modułu z `mountModule` ma wiersz w `docs/API.md` i odwrotnie; każda rola z `ROLES` ma sekcję w `docs/ROLES.md` z ekranem startowym z `ROLE_HOME`; router w routerze modułu niedozwolony (test nie zna jego adresu) |
 | `frontend/src/test/conventions.test.ts` | zapytania tylko przez `api`; w modułach `api` tylko w `*.api.ts`; brak importów z innego modułu; dymki przez `notify`; brak polskich tekstów w kodzie; schematy w `shared/src/schemas/` bez własnych `.regex(`; `Drawer`, `Modal`, `Avatar`, `Tabs` wprost w najwyżej jednym module (drugi = rama do `common/`); każdy klocek `.tsx` z `frontend/src/common/` ma plik o tej samej ścieżce w `mockups/src/common/` albo `// rule-ok: tylko w aplikacji, <powód>` w pierwszej linii |
 | `frontend/src/test/colors.test.ts`, `formatting.test.ts`, `tables.test.ts` | kolory z motywu; daty i liczby przez `@app/shared`; tabele w `Table.ScrollContainer` |
 
@@ -639,8 +641,8 @@ niżej i listy z plików dziedzinowych modułu.
 Przechodzisz ją przy każdym przeglądzie modułu: z `superpowers:requesting-code-review` recenzent dostaje ją
 w poleceniu, bez superpowers przechodzisz ją sam.
 
-- [ ] moduł podpięty przez `mountModule`; trasy publiczne tylko te z „Mapy dostępu”, z limitem i `validateBody`
-- [ ] każda trasa jest w „Mapie dostępu”, a testy sprawdzają 401 bez logowania i 403 dla złej roli
+- [ ] moduł podpięty przez `mountModule`; trasy publiczne tylko te z „Publiczne” w `docs/API.md` (albo ze specu modułu), z limitem i `validateBody`
+- [ ] każda trasa jest w tabeli API specu, a testy sprawdzają 401 bez logowania i 403 dla złej roli
 - [ ] SQL tylko z `?`; rekordy z ograniczonym dostępem: warunek w zapytaniu, cudzy rekord → 404; przy wielu firmach
   `company_id`
 - [ ] każda relacja ma klucz obcy z regułą zgodną ze specem

@@ -80,13 +80,13 @@ Nigdy nie przeskakujesz nieskończonego modułu i nigdy nie masz dwóch modułó
 
 | Etap | Czytasz | Wynik | Użytkownik |
 |---|---|---|---|
-| makieta | `references/mockups.md`, skill `frontend-design`, pliki z kolumny „Wzorce” modułu (`references/domains/`) | ekrany w `mockups/src/modules/<folder>/` z panelem pytań na górze, `QUESTIONS.md` | ogląda http://localhost:5174 |
+| makieta | `references/mockups.md`, skill `frontend-design`, pliki z kolumny „Wzorce” modułu (`references/domains/`); w nowym module `docs/ROLES.md` i `docs/COMPONENTS.md` | ekrany w `mockups/src/modules/<folder>/` z panelem pytań na górze, `QUESTIONS.md` | ogląda http://localhost:5174 |
 | pytania | `references/mockups.md`, pliki z kolumny „Wzorce” modułu (`references/domains/`) | odpowiedzi w `QUESTIONS.md`, poprawiona makieta | odpowiada |
-| spec | `references/superpowers.md`, `references/code-conventions.md` + pliki z kolumny „Wzorce” modułu w `SPEC-GENERAL.md` (`references/domains/`), `references/document-templates.md` | `SPEC.md` | akceptuje |
-| plan | jak wyżej | `PLAN.md` z testami w każdym kroku | akceptuje |
+| spec | `references/superpowers.md`, `references/code-conventions.md` + pliki z kolumny „Wzorce” modułu w `SPEC-GENERAL.md` (`references/domains/`), `references/document-templates.md`; `docs/ROLES.md`, `docs/API.md`, `docs/COMPONENTS.md` | `SPEC.md` | akceptuje |
+| plan | jak wyżej; przegląd „Używam ponownie” zaczynasz od `docs/COMPONENTS.md` | `PLAN.md` z testami w każdym kroku | akceptuje |
 | implementacja | `references/superpowers.md`, `references/code-conventions.md` + pliki z kolumny „Wzorce” | kod; **najpierw test, potem kod**, po każdym kroku `npm run check` i odhaczenie w `PLAN.md`; na koniec przegląd kodu | — |
 | testy | `references/abuse.md`, `references/browser.md`, `references/final-review.md` | próby nadużyć jako testy (`describe('abuse')`), potem Ty klikasz w przeglądarce, `npm run test:e2e`, przegląd przed oddaniem, potem użytkownik przechodzi `TESTS.md` | potwierdza „działa” |
-| zamknięcie | `references/mockups.md` | `<Done labelKey=…>` w `mockups/src/screens.tsx`, `STATUS.md` (`zrobiony`, nowy „Następny krok”: pierwsza poprawka z `FIXES.md`, gdy jakaś czeka, inaczej następny moduł), zapis „Moduł <nazwa> gotowy” + `git push` | — |
+| zamknięcie | `references/mockups.md`, `references/document-templates.md` („`docs/ROLES.md`, `docs/API.md`, `docs/COMPONENTS.md`”) | `<Done labelKey=…>` w `mockups/src/screens.tsx`; to, co moduł wniósł, w `docs/COMPONENTS.md`, `docs/API.md` i `docs/ROLES.md`; `STATUS.md` (`zrobiony`, nowy „Następny krok”: pierwsza poprawka z `FIXES.md`, gdy jakaś czeka, inaczej następny moduł), zapis „Moduł <nazwa> gotowy” + `git push` | — |
 
 Moduły specjalne: **Wygląd** → `references/appearance.md` (własne etapy: makieta z wariantami, pytania, zamknięcie);
 **E-mail** → najpierw `references/email-mailgun.md`; **Publikacja** → `references/deploy-ovh.md`
@@ -137,7 +137,7 @@ tego miejsca.” Postęp pokazuje http://localhost:5174/progress.
 - Nie zmieniasz stosu i nie dodajesz bibliotek spoza listy w `code-conventions.md` bez zgody użytkownika
   („Biblioteki”).
 - Nie piszesz kodu bez testu, który najpierw nie przechodzi.
-- Nie zmieniasz testów zasad (`conventions.test.ts`, `routeProtection.test.ts`, `colors.test.ts`,
+- Nie zmieniasz testów zasad (`conventions.test.ts`, `routeProtection.test.ts`, `docs.test.ts`, `colors.test.ts`,
   `formatting.test.ts`, `tables.test.ts`). Czerwony test zasad = popraw kod; wyjątek tylko komentarzem `// rule-ok: <powód>` (`code-conventions.md`).
 - Nie przerywasz implementacji i nie odsyłasz do nowej rozmowy z powodu liczby zrobionych kroków ani etapów; jedyny
   powód to rozmowa już skracana przez Claude Code (sekcja 4).

@@ -5,7 +5,7 @@
 **Zbuduj własną aplikację www z Claude, krok po kroku, bez programowania.**
 
 [![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-green.svg)](LICENSE)
-![Wersja](https://img.shields.io/badge/wersja-1.0.1-blue.svg)
+![Wersja](https://img.shields.io/badge/wersja-1.0.2-blue.svg)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)
 ![Język](https://img.shields.io/badge/język-polski-red.svg)
 
@@ -391,6 +391,7 @@ plugins/stepkit/
 ├── template/                     szkielet aplikacji kopiowany do projektu
 └── evals/                        scenariusze sprawdzające zachowanie skilli
 tests/                            testy spójności pluginu (Vitest)
+CHANGELOG.md                      lista zmian dla użytkowników, wpis dla każdej wersji
 docs/superpowers/                 specyfikacje i plany zmian w samym stepkit
 site/                             strona na GitHub Pages (index.html, programisci.html, style.css, site.js)
 .github/workflows/pages.yml       publikacja strony po zmianie w site/
@@ -408,7 +409,7 @@ site/                             strona na GitHub Pages (index.html, programisc
 | `dalej/SKILL.md` | wybór modułu i jego etapy: makieta, spec, plan, implementacja, testy, zamknięcie |
 | `dalej/references/code-conventions.md` | zasady kodu aplikacji i lista bibliotek; w projekcie jako `docs/CONVENTIONS.md` |
 | `dalej/references/domains/*.md` | wzorce dziedzin: logowanie, dokumenty, faktury, magazyn, terminy cykliczne; w projekcie w `docs/conventions/` |
-| `dalej/references/document-templates.md` | wzory dokumentów w `docs/` projektu (STATUS, SPEC, PLAN, TESTS, FIXES, IDEAS) |
+| `dalej/references/document-templates.md` | wzory dokumentów w `docs/` projektu (STATUS, SPEC, PLAN, TESTS, FIXES, IDEAS, ROLES, API, COMPONENTS) |
 | `dalej/references/mockups.md` | makiety modułów i makieta ogólna |
 | `dalej/references/appearance.md` | moduł „Wygląd” (zawsze pierwszy) |
 | `dalej/references/superpowers.md` | jak stepkit używa skilli superpowers na etapach spec, plan i implementacja |
@@ -424,7 +425,7 @@ site/                             strona na GitHub Pages (index.html, programisc
 
 **Szablon** (`template/`): `shared/` (schematy, stałe, teksty, motyw), `backend/` (API, migracje, pliki, sesja),
 `frontend/` (aplikacja), `mockups/` (makiety i strona „Postęp”), `e2e/` (Playwright), `docs/` (STATUS, DESIGN,
-FIXES, IDEAS), `scripts/` (wdrożenie i kopie zapasowe), `CLAUDE.md` (zasady dla Claude'a w projekcie, działają też
+FIXES, IDEAS oraz spis klocków, tras i ról: COMPONENTS, API, ROLES), `scripts/` (wdrożenie i kopie zapasowe), `CLAUDE.md` (zasady dla Claude'a w projekcie, działają też
 bez pluginu), `README.md` (ściągawka projektu).
 
 ### Praca nad pluginem
@@ -433,14 +434,16 @@ bez pluginu), `README.md` (ściągawka projektu).
   wzorce dziedzin w spisie, CLAUDE.md szablonu odsyła do istniejących plików, zasady rozmowy takie same w `start`
   i `dalej`).
 - Evale (z `plugins/stepkit`): `claude plugin eval . --case '<glob>' -j 4 --trust-plugin --scaffold --allow-tools Write Edit`.
-- Każda zmiana podnosi wersję w `plugin.json`, `marketplace.json`, `upgrades.md`, `template/docs/STATUS.md`,
+- Każda zmiana ma wpis w `CHANGELOG.md` (2–5 punktów prostym językiem i linijka „Projekt wymaga aktualizacji:
+  tak/nie”, zgodna z plikami w `upgrades/`) i podnosi wersję w `plugin.json`, `marketplace.json`, `upgrades.md`, `template/docs/STATUS.md`,
   przykładzie w `document-templates.md` i odznace tego README. Zmiana w `template/` wymaga nowego pliku
   `upgrades/<wersja>.md` i numeru na liście „Pliki aktualizacji” w `upgrades.md`, żeby starsze projekty dostały nowe pliki.
 
 ## 🛠️ Stan projektu
 
-stepkit ma **wersję 1.0**. Przeszedł pełny test na aplikacji z kilkunastoma modułami. Jeśli coś nie zadziała albo
-masz pomysł na ulepszenie, [zgłoś to w Issues](https://github.com/Maciej86/stepkit/issues).
+stepkit ma **wersję 1.0**. Przeszedł pełny test na aplikacji z kilkunastoma modułami. Co zmieniło się w kolejnych
+wersjach: [lista zmian](CHANGELOG.md). Jeśli coś nie zadziała albo masz pomysł na ulepszenie,
+[zgłoś to w Issues](https://github.com/Maciej86/stepkit/issues).
 
 ## ⚖️ Odpowiedzialność
 
