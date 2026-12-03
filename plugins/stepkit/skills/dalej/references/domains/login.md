@@ -27,6 +27,11 @@ logowaniem). W projekcie ten plik jest w `docs/conventions/`.
   `server.too_many_logins`, a udane logowania nie zużywają limitu. Ten test trzymasz w osobnym pliku (np.
   `__tests__/auth.rateLimit.test.ts`), bo licznik limitu jest wspólny dla wszystkich testów w jednym pliku.
 - Zły e-mail i złe hasło dają ten sam komunikat (`server.login_failed`), żeby nie zdradzać, które konta istnieją.
+- **Ten sam czas odpowiedzi przy nieznanym koncie:** gdy nie ma konta o tym e-mailu (loginie) albo jest w archiwum,
+  i tak wywołujesz `bcrypt.compare` na stałym skrócie (`DUMMY_HASH`, liczony raz przy starcie z `BCRYPT_COST`), a
+  dopiero potem zwracasz `server.login_failed`. Bez tego nieznane konto odpowiada od razu, a znane po ~200 ms, więc po
+  czasie odpowiedzi widać, które adresy mają konto. Ta sama zasada dotyczy „Nie pamiętam hasła”: ta sama odpowiedź
+  i podobny czas niezależnie od tego, czy konto istnieje (e-mail wysyłasz bez czekania na wynik).
 - **Logowanie loginem** (gdy w `SPEC-GENERAL.md` nie wszyscy mają e-mail): kolumna `login` (unikalna, bez spacji,
   zapisywana małymi literami; może wyglądać jak e-mail, np. `jan.kowalski@firma.pl`, jeśli użytkownik tak chce) i
   osobna `email` `NULL` „e-mail do powiadomień” (unikalny, gdy podany). **Wysyłka zawsze na `email`, nigdy na
@@ -54,6 +59,7 @@ logowaniem). W projekcie ten plik jest w `docs/conventions/`.
 ## Lista kontrolna
 
 - [ ] `POST /api/auth/login` ma `loginLimiter` i test na 429
+- [ ] nieznany e-mail przy logowaniu też wywołuje `bcrypt.compare` (test: spy na `compare` przy nieznanym koncie)
 - [ ] stałe konta E2E po jednym na rolę z `global-setup.ts`; dwa przebiegi `npm run test:e2e` pod rząd nie dokładają
   ani jednego konta
 - [ ] `authenticate` czyta konto z bazy przy każdym żądaniu; testy: konto w archiwum → 401, zmieniona rola → nowa rola

@@ -5,7 +5,7 @@
 **Zbuduj własną aplikację www z Claude, krok po kroku, bez programowania.**
 
 [![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-green.svg)](LICENSE)
-![Wersja](https://img.shields.io/badge/wersja-1.0.0-blue.svg)
+![Wersja](https://img.shields.io/badge/wersja-1.0.1-blue.svg)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)
 ![Język](https://img.shields.io/badge/język-polski-red.svg)
 
@@ -265,6 +265,25 @@ repozytorium jako zwykły, czytelny kod (`plugins/stepkit/template/scripts/`).
 ## ❔ Częste pytania
 
 <details>
+<summary><b>Czym to się różni od zwykłej rozmowy z Claude?</b></summary>
+
+W zwykłej rozmowie wszystko trzymasz w głowie Ty: co ustaliliście, co jest zrobione, co sprawdzić. Rozmowa rośnie,
+a Claude zapomina początek. stepkit daje Claude'owi gotowy sposób pracy: najpierw wywiad i makieta, potem moduł po
+module, zawsze te same etapy. Ustalenia zapisuje w plikach projektu. Do tego dochodzą zasady techniczne, o które sam
+byś nie zapytał: bezpieczeństwo logowania, testy pisane przed kodem, kopie zapasowe, wspólne elementy zamiast kopii.
+Claude sprawdza je testami przy każdym module.
+</details>
+
+<details>
+<summary><b>Jak to działa w skrócie?</b></summary>
+
+Wpisujesz `/stepkit:start` i opisujesz pomysł. Claude zadaje pytania, pokazuje makietę i dzieli aplikację na moduły.
+Potem każdy moduł przechodzi drogę: makieta → pytania → opis → plan → kod z testami → sprawdzenie w przeglądarce →
+Twoje „działa”. Po każdym module zaczynasz nową rozmowę (`/clear`, `/stepkit:dalej`), a Claude czyta stan z plików
+i wie, gdzie skończyliście. Na końcu pomaga opublikować aplikację na serwerze.
+</details>
+
+<details>
 <summary><b>Dlaczego po każdej części mam otwierać nową rozmowę?</b></summary>
 
 Każda wiadomość kosztuje tym więcej tokenów, im dłuższa jest cała rozmowa, a w bardzo długiej rozmowie AI zaczyna
@@ -420,8 +439,8 @@ bez pluginu), `README.md` (ściągawka projektu).
 
 ## 🛠️ Stan projektu
 
-stepkit jest we **wczesnej wersji (0.1)**. Działa, ale może mieć niedoskonałości. Jeśli coś nie zadziała albo masz
-pomysł na ulepszenie, [zgłoś to w Issues](https://github.com/Maciej86/stepkit/issues).
+stepkit ma **wersję 1.0**. Przeszedł pełny test na aplikacji z kilkunastoma modułami. Jeśli coś nie zadziała albo
+masz pomysł na ulepszenie, [zgłoś to w Issues](https://github.com/Maciej86/stepkit/issues).
 
 ## ⚖️ Odpowiedzialność
 
