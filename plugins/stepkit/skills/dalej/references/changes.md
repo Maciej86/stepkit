@@ -22,6 +22,11 @@ Nie wiesz, który to rodzaj → zapytaj jednym pytaniem z propozycjami a/b.
 
 ## 2. Doprecyzuj (najwyżej 3 pytania naraz, z propozycjami a/b i *(polecam)*)
 
+- **Najpierw zasady stepkit.** Gdy zgłoszenie pasuje do dodatku z katalogu „Dodatki”
+  (`../../start/references/interview.md`) albo do pliku z `domains/` (spis „Wzorce dziedzin” w `code-conventions.md`),
+  przeczytaj ten plik przed pytaniami. Nie pytaj o to, co plik już ustala (np. długość PIN-u, czas zaufania telefonu,
+  praca offline), i nie proponuj wariantów sprzecznych z nim; pytasz tylko o to, co zostawia do decyzji. Po decyzji:
+  dodatek do „Dodatki” w `docs/OVERVIEW.md`, plik do kolumny „Wzorce” modułów, których dotyczy, w `SPEC-GENERAL.md`.
 - **Błąd:** na którym ekranie (adres albo nazwa z menu), co zrobiłeś, co się stało, czego się spodziewałeś. Poproś
   o zrzut ekranu. Na koniec: jak często się zdarza (zawsze / czasem).
 - **Drobna zmiana:** który ekran i co dokładnie; gdzie ma być nowa rzecz; kto ją widzi (role). Gdy są dwa sensowne
