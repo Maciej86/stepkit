@@ -5,7 +5,7 @@
 **Zbuduj własną aplikację www z Claude, krok po kroku, bez programowania.**
 
 [![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-green.svg)](LICENSE)
-![Wersja](https://img.shields.io/badge/wersja-1.1.1-blue.svg)
+![Wersja](https://img.shields.io/badge/wersja-1.1.2-blue.svg)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)
 ![Język](https://img.shields.io/badge/język-polski-red.svg)
 
@@ -440,8 +440,8 @@ bez pluginu), `README.md` (ściągawka projektu).
 - Każda zmiana ma wpis w `CHANGELOG.md` (2–5 punktów prostym językiem i linijka „Projekt wymaga aktualizacji:
   tak/nie”, zgodna z plikami w `upgrades/`) i podnosi wersję w `plugin.json`, `marketplace.json`, `upgrades.md`, `template/docs/STATUS.md`,
   przykładzie w `document-templates.md` i odznace tego README. Zmiana w `template/` wymaga nowego pliku
-  `upgrades/<wersja>.md` i numeru na liście „Pliki aktualizacji” w `upgrades.md`, żeby starsze projekty dostały nowe pliki. Tak samo nowy plik w `domains/`, bo projekty trzymają
-  ich kopię w `docs/conventions/`.
+  `upgrades/<wersja>.md` i numeru na liście „Pliki aktualizacji” w `upgrades.md`, żeby starsze projekty dostały nowe pliki. Tak samo każda zmiana treści `code-conventions.md` albo plików w `domains/`, bo projekty
+  trzymają ich kopię w `docs/CONVENTIONS.md` i `docs/conventions/`.
 
 ## 🛠️ Stan projektu
 

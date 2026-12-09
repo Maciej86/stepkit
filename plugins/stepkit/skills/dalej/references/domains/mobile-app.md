@@ -17,6 +17,11 @@ w `docs/conventions/`.
   sam przechodzi na ekran startowy roli), `scope: "/"`, `display: "standalone"`, kolory z `shared/src/theme.ts`.
   Ikony 192 i 512 px, osobna `maskable` z marginesem i `apple-touch-icon` 180 px, generowane jednym skryptem z logo
   albo znaku z `DESIGN.md`. W `index.html` tagi dla iPhone'a (`apple-mobile-web-app-capable`, `-title`).
+- **Aplikacja ze stroną dla odwiedzających:** zainstalowana aplikacja zawsze zaczyna od logowania, nigdy od strony
+  frontowej. `start_url: "/login"` (przy żywej sesji od razu ekran startowy roli). W trybie aplikacji
+  (`isInstalledApp()`) wylogowanie, wygaśnięcie sesji i logo w belce prowadzą na `/login`, nie na `/`, a wejście na `/`
+  albo inną stronę dla odwiedzających przekierowuje na `/login`. `scope` zostaje `"/"`, bo logowanie i panel muszą być
+  w zasięgu aplikacji. W zwykłej przeglądarce strona frontowa działa bez zmian.
 - Manifest i service worker **tylko w buildzie produkcyjnym** (w `npm run dev` psułyby odświeżanie zmian).
   Rejestracja po zdarzeniu `load`, gdy `import.meta.env.PROD`.
 - **Sesja nie wygasa przy codziennym używaniu.** `GET /api/auth/me` wystawia nowe ciasteczko, gdy token ma ponad
@@ -85,6 +90,6 @@ aplikacji. Zastępuje logowanie hasłem, gdy sesji nie ma; nie jest blokadą ekr
 
 ## Sprawdzenie ręczne (po Publikacji, na telefonie użytkownika)
 
-Android i iPhone: instalacja, start z ikony z żywą sesją, telefon na liście „Telefony z dostępem” bez logowania
+Android i iPhone: instalacja, start z ikony z żywą sesją, start z ikony i wylogowanie nie pokazują strony frontowej, telefon na liście „Telefony z dostępem” bez logowania
 hasłem (Android), wylogowanie → klawiatura PIN-u, brak internetu → ekran offline, nowa wersja widoczna od razu
 po wdrożeniu.

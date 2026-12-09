@@ -2,7 +2,7 @@ mkdir -p docs
 cat > docs/STATUS.md <<'MD'
 # Stan projektu: Moja aplikacja
 
-**Wersja stepkit:** 1.1.1
+**Wersja stepkit:** 1.1.2
 
 **Następny krok:** Opis aplikacji.
 

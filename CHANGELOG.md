@@ -4,6 +4,13 @@ Najnowsza wersja na górze. Aktualizacja pluginu w Claude Code: `/plugin marketp
 `/reload-plugins`. Gdy przy wersji jest „Projekt wymaga aktualizacji: tak”, przy następnym `/stepkit:dalej` Claude sam
 powie, co trzeba przenieść do Twojego projektu, i zrobi to po Twojej zgodzie.
 
+## 1.1.2
+
+- Aplikacja zainstalowana na telefonie zawsze zaczyna od logowania i po wylogowaniu wraca do logowania, a nie na
+  stronę dla odwiedzających.
+
+Projekt wymaga aktualizacji: tak
+
 ## 1.1.1
 
 - Zgłoszenie dotyczące gotowego dodatku (np. logowania PIN-em) korzysta z zasad stepkit, zamiast ustalać wszystko

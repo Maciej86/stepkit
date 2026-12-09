@@ -1,12 +1,13 @@
 # Aktualizacja projektu do nowej wersji stepkit
 
-**Aktualna wersja stepkit:** 1.1.1
+**Aktualna wersja stepkit:** 1.1.2
 
-**Pliki aktualizacji** (folder `upgrades/` obok tego pliku, od najstarszego): 1.0.2, 1.1.1
+**Pliki aktualizacji** (folder `upgrades/` obok tego pliku, od najstarszego): 1.0.2, 1.1.1, 1.1.2
 
 Szablon kopiuje się do projektu tylko raz, przy `/stepkit:start`. Gdy stepkit się zmienia, starsze projekty nie mają
 nowych plików, a nowe zasady o nich mówią. Pliki aktualizacji mówią, co przenieść. Wersje, które zmieniły tylko
-zasady, nie mają pliku, chyba że dodają nowy plik w `domains/` (projekt trzyma ich kopię w `docs/conventions/`).
+zasady, nie mają pliku, chyba że zmieniają treść `code-conventions.md` albo plików w `domains/` (projekt trzyma ich kopię w `docs/CONVENTIONS.md`
+i `docs/conventions/`); wtedy plik jest, nawet jednolinijkowy.
 
 ## Kiedy
 
