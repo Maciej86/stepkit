@@ -74,5 +74,5 @@ Nie wiesz, który to rodzaj → zapytaj jednym pytaniem z propozycjami a/b.
 - Zapisane na później albo w kolejce: „Zapisałem. Wracamy do pracy: wpisz `/clear`, a potem `/stepkit:dalej`.”
   (w trakcie `/stepkit:dalej` po prostu wracasz do bieżącego modułu).
 - Naprawione albo zmienione: „Gotowe, sprawdź <gdzie>. Napisz »działa« albo opisz, co jest nie tak.”
-- Nigdy nie zaczynasz budowy nowego modułu w tej rozmowie: zacznie się sam w `/stepkit:dalej`, gdy przyjdzie jego
-  kolej.
+- Nigdy nie zaczynasz budowy nowego modułu w rozmowie `/stepkit:zglos`: zacznie się sam w `/stepkit:dalej`, gdy
+  przyjdzie jego kolej. Poprawki zrobione w `/stepkit:dalej` przed modułem nie kończą rozmowy (`SKILL.md` §2).

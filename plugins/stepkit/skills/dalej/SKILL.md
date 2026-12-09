@@ -60,7 +60,9 @@ Dokładnie w tej kolejności:
    „Drobna zmiana” w `references/changes.md` (porządki według „Wspólne zamiast kopii” w `references/code-conventions.md`).
    Na początku jedno zdanie: „Zanim zaczniemy <następny moduł>, robię odłożone poprawki: <lista po jednym zdaniu>.”
    Po każdej: status `zrobione <data>`, zapis w git. Moduł wybierasz (punkty 3–5) dopiero, gdy żadna nie czeka.
-   Brak pliku = brak poprawek.
+   Poprawki i następny moduł to jedna rozmowa: po ostatniej poprawce (i „działa” od użytkownika, gdy coś sprawdzał
+   w przeglądarce) od razu zaczynasz moduł, bez `/clear`. Nową rozmowę proponujesz tylko wtedy, gdy ta zrobiła się
+   bardzo długa. Brak pliku = brak poprawek.
 3. Brak poprawek → moduł `wstrzymany` o najniższym numerze.
 4. Brak wstrzymanych → pierwszy `czeka`, którego wszystkie „Zależy od” są `zrobiony`.
 5. Wszystkie `zrobiony` → gratulacje, adres aplikacji (jeśli opublikowana), przypomnienie „Wgraj nową wersję”. Pokaż
@@ -124,6 +126,9 @@ kroku planu bez przerywania. Po zamknięciu modułu lub części zakończ dokła
 > „<Moduł albo część> gotowy. Teraz zacznij nową rozmowę: wpisz `/clear` i naciśnij Enter. To wyczyści tę rozmowę,
 > ale cała praca zostaje zapisana w plikach i w git. Potem wpisz `/stepkit:dalej`. Masz pomysł albo coś nie
 > działa? Wpisz `/stepkit:zglos`.”
+
+Gdy w `docs/FIXES.md` są wiersze `czeka`, po zdaniu z `/stepkit:dalej` dodaj: „Najpierw zrobię odłożone poprawki
+(<ile>: <po kilka słów każda>), a zaraz po nich zacznę <następny moduł>, w tej samej rozmowie.”
 
 Wcześniej nową rozmowę proponujesz tylko wtedy, gdy ta zrobiła się bardzo długa (Claude Code ją już skracał): dokończ
 bieżący krok, zapisz stan w `STATUS.md` i `PLAN.md`, potem: „Ta rozmowa zrobiła się długa. Zacznij nową: wpisz

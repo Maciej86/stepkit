@@ -4,6 +4,13 @@ Najnowsza wersja na górze. Aktualizacja pluginu w Claude Code: `/plugin marketp
 `/reload-plugins`. Gdy przy wersji jest „Projekt wymaga aktualizacji: tak”, przy następnym `/stepkit:dalej` Claude sam
 powie, co trzeba przenieść do Twojego projektu, i zrobi to po Twojej zgodzie.
 
+## 1.1.3
+
+- Na koniec modułu Claude uprzedza, że następna rozmowa zacznie się od odłożonych poprawek, i wymienia je.
+- Po poprawkach Claude od razu zaczyna następny moduł w tej samej rozmowie, bez drugiego `/clear`.
+
+Projekt wymaga aktualizacji: nie
+
 ## 1.1.2
 
 - Aplikacja zainstalowana na telefonie zawsze zaczyna od logowania i po wylogowaniu wraca do logowania, a nie na
