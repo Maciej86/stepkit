@@ -4,6 +4,16 @@ Najnowsza wersja na górze. Aktualizacja pluginu w Claude Code: `/plugin marketp
 `/reload-plugins`. Gdy przy wersji jest „Projekt wymaga aktualizacji: tak”, przy następnym `/stepkit:dalej` Claude sam
 powie, co trzeba przenieść do Twojego projektu, i zrobi to po Twojej zgodzie.
 
+## 1.0.3
+
+- Nowy dodatek w wywiadzie: aplikacja na ekranie telefonu. Otwierasz ją z ikony jak zwykłą aplikację, a przy
+  codziennym używaniu nie musisz się logować.
+- Drugi dodatek: logowanie 6-cyfrowym PIN-em w aplikacji na telefonie. PIN działa tylko na Twoim telefonie,
+  po 5 błędnych próbach się blokuje, a zmiana hasła odbiera dostęp wszystkim telefonom. Listę telefonów z dostępem
+  widzisz w ustawieniach konta.
+
+Projekt wymaga aktualizacji: nie
+
 ## 1.0.2
 
 - Projekt prowadzi spis tego, co już w nim jest: wspólnych elementów ekranu (do czego służą i jak ich użyć), adresów

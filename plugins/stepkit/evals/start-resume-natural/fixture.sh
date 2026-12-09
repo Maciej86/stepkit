@@ -2,7 +2,7 @@ mkdir -p docs
 cat > docs/STATUS.md <<'MD'
 # Stan projektu: Urlopy
 
-**Wersja stepkit:** 1.0.2
+**Wersja stepkit:** 1.0.3
 
 **Następny krok:** Podsumowanie wywiadu.
 

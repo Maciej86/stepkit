@@ -83,6 +83,9 @@ i `git push`.
    i poproś, żeby hasło zapisał w menedżerze haseł.
 7. `curl -s https://<domena>/api/health` → `{"ok":true}`. Certyfikat HTTPS Caddy pobiera sam w ciągu minuty.
 
+Przy dodatku „Aplikacja na ekranie telefonu” dopisz w `Caddyfile` blok `@pwa path /sw.js /manifest.webmanifest
+/offline.html` z `header @pwa Cache-Control "no-cache"`.
+
 ## 6. Mailgun z własną domeną (zrzuty ekranu)
 
 Jeśli aplikacja wysyła e-maile:

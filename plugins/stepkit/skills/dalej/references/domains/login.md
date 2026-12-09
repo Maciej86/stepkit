@@ -38,6 +38,8 @@ logowaniem). W projekcie ten plik jest w `docs/conventions/`.
   `login`**, także link do zmiany hasła; test to sprawdza. Formularz logowania ma pole „Login”.
   Zmiana hasła bez e-maila: administrator ustawia hasło tymczasowe w module użytkowników, a osoba zmienia je po
   zalogowaniu. E-maile (`email` moduł) wysyłasz tylko osobom z adresem; pozostali widzą powiadomienie w aplikacji.
+- Gdy w dodatkach jest „Logowanie PIN-em na telefonie”, zasady i testy PIN-u są w `mobile-app.md`. Logowanie PIN-em
+  korzysta z tej samej funkcji co logowanie hasłem.
 - Pierwszy administrator: skrypt `backend/src/scripts/createAdmin.ts` (`npm run admin -w @app/backend`), pyta
   w terminalu o imię, e-mail i hasło. **Ty nie możesz odpowiadać na pytania w terminalu**, więc poproś użytkownika
   według zasady „Polecenie w terminalu” z `SKILL.md` (polecenie: `npm run admin`).

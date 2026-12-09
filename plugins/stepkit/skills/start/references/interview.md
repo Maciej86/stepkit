@@ -167,6 +167,8 @@ w `docs/IDEAS.md` ze statusem `pomysł`.
 | Wyszukiwarka, filtry, sortowanie list | są listy, które urosną | szybko znajdziesz osobę, wniosek, klienta | zasady wspólne |
 | Stronicowanie list | setki wierszy | długie listy nie zwalniają | zasady wspólne |
 | Wygodna wersja na telefon | ktoś będzie używał głównie telefonu | ekrany projektowane pod kciuk | zasady wspólne (wpływa na makiety) |
+| Aplikacja na ekranie telefonu | ktoś będzie używał głównie telefonu | ikona na ekranie, otwiera się jak zwykła aplikacja, bez logowania co tydzień | zasady wspólne + Publikacja |
+| Logowanie PIN-em na telefonie | jest „Aplikacja na ekranie telefonu” | 6 cyfr zamiast e-maila i hasła | Logowanie + Moje konto |
 | Import z Excela | dużo danych na start (ludzie, produkty, klienci) | nie wpisujesz ręcznie 50 pozycji | moduł tych danych |
 | Eksport do Excela / PDF, wydruk | dokumenty do podpisu, zestawienia | wniosek do podpisu, zestawienie dla księgowej | moduł tych danych |
 | Pulpit z liczbami i wykresami | kilka ról z codziennymi zadaniami | po zalogowaniu widać, co czeka | moduł „Pulpit” |

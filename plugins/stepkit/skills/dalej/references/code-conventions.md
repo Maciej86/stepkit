@@ -628,6 +628,7 @@ w `SPEC-GENERAL.md`. Moduł bez pasującego pliku korzysta tylko z tego pliku og
 | Plik | Kiedy |
 |---|---|
 | `login.md` | moduł Logowanie |
+| `mobile-app.md` | dodatek „Aplikacja na ekranie telefonu” (i „Logowanie PIN-em”): moduły Logowanie, Moje konto, Publikacja |
 | `documents.md` | moduł z dokumentami: zamówienie, faktura, PZ/WZ, zlecenie, protokół |
 | `invoices.md` | faktury i kwoty z VAT (razem z `documents.md`) |
 | `warehouse.md` | magazyn: stany, miejsca, przyjęcia, wydania (razem z `documents.md`) |
