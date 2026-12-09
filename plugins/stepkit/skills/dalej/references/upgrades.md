@@ -1,6 +1,6 @@
 # Aktualizacja projektu do nowej wersji stepkit
 
-**Aktualna wersja stepkit:** 1.0.3
+**Aktualna wersja stepkit:** 1.1.0
 
 **Pliki aktualizacji** (folder `upgrades/` obok tego pliku, od najstarszego): 1.0.2
 

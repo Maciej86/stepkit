@@ -3,7 +3,7 @@
   "owner": { "name": "stepkit" },
   "metadata": {
     "description": "Buduj własną aplikację www z Claude krok po kroku, bez programowania.",
-    "version": "1.0.3"
+    "version": "1.1.0"
   },
   "plugins": [
     {

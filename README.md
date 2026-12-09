@@ -5,7 +5,7 @@
 **Zbuduj własną aplikację www z Claude, krok po kroku, bez programowania.**
 
 [![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-green.svg)](LICENSE)
-![Wersja](https://img.shields.io/badge/wersja-1.0.3-blue.svg)
+![Wersja](https://img.shields.io/badge/wersja-1.1.0-blue.svg)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)
 ![Język](https://img.shields.io/badge/język-polski-red.svg)
 
@@ -434,6 +434,9 @@ bez pluginu), `README.md` (ściągawka projektu).
   wzorce dziedzin w spisie, CLAUDE.md szablonu odsyła do istniejących plików, zasady rozmowy takie same w `start`
   i `dalej`).
 - Evale (z `plugins/stepkit`): `claude plugin eval . --case '<glob>' -j 4 --trust-plugin --scaffold --allow-tools Write Edit`.
+- Numer wersji: ostatnia cyfra (1.0.x) to poprawki i doprecyzowanie istniejących zasad, środkowa (1.x.0, ostatnia
+  wraca do 0) to nowa możliwość, która nie psuje starych projektów (nowy dodatek, plik zasad, rodzaj modułu),
+  pierwsza (x.0.0) to zmiana wymagająca dużej przebudowy starszych projektów.
 - Każda zmiana ma wpis w `CHANGELOG.md` (2–5 punktów prostym językiem i linijka „Projekt wymaga aktualizacji:
   tak/nie”, zgodna z plikami w `upgrades/`) i podnosi wersję w `plugin.json`, `marketplace.json`, `upgrades.md`, `template/docs/STATUS.md`,
   przykładzie w `document-templates.md` i odznace tego README. Zmiana w `template/` wymaga nowego pliku

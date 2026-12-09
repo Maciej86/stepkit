@@ -304,6 +304,7 @@ site/                             <i>ta strona (GitHub Pages)</i></div>
       <ul>
         <li><b>Testy spójności:</b> <code>npx vitest run --dir tests</code>. Sprawdzają m.in., że numer wersji jest wszędzie ten sam, ściągawka README szablonu zgadza się z portami, wzorce dziedzin są w spisie, a <code>CLAUDE.md</code> szablonu odsyła do istniejących plików.</li>
         <li><b>Evale</b> (z <code>plugins/stepkit</code>): <code>claude plugin eval . --case '&lt;glob&gt;' -j 4 --trust-plugin --scaffold --allow-tools Write Edit</code>. Każdy scenariusz ma <code>fixture.sh</code> (projekt w danym stanie) i <code>case.yaml</code> (polecenie i oceny).</li>
+        <li><b>Numer wersji:</b> ostatnia cyfra (1.0.x) to poprawki i doprecyzowanie zasad, środkowa (1.x.0) to nowa możliwość, która nie psuje starych projektów, pierwsza (x.0.0) to zmiana wymagająca dużej przebudowy starszych projektów.</li>
         <li><b>Wersja:</b> każda zmiana ma wpis w <code>CHANGELOG.md</code> i podnosi numer w <code>plugin.json</code>, <code>marketplace.json</code>, <code>upgrades.md</code>, <code>template/docs/STATUS.md</code>, przykładzie w <code>document-templates.md</code> i odznace README. Zmiana w <code>template/</code> wymaga nowego pliku <code>upgrades/&lt;wersja&gt;.md</code> i numeru na liście w <code>upgrades.md</code>.</li>
         <li><b>Zgłoszenia i pomysły:</b> <a href="https://github.com/Maciej86/stepkit/issues">Issues na GitHubie</a>.</li>
       </ul>
