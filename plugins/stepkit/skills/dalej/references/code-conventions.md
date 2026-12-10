@@ -589,15 +589,37 @@ Najpierw test, potem kod (TDD). Krok planu jest zrobiony dopiero po `npm run che
   `renderWithProviders` z `frontend/src/test/render.tsx`.
 - **E2E** (`e2e/<module>.spec.ts`, `@playwright/test`): scenariusze z `TESTS.md`, po jednym na rolę. Wymagają bazy
   (`npm run db`), uruchamiane `npm run test:e2e` przy zamknięciu modułu.
-- **Konta i dane w E2E.** Testy E2E działają na lokalnej bazie użytkownika, więc nie mogą jej zaśmiecać:
-  - **Stałe konta:** jedno na rolę, `e2e.<rola>@test.local` (np. `e2e.admin@test.local`), imię „Test <Rola>”.
-    Zakłada je `e2e/global-setup.ts` (tworzy brakujące, istniejące zostawia), hasło z `E2E_PASSWORD` w `.env`.
-    Testy logują się tylko na nie.
+- **Konta i dane w E2E.** Testy E2E i sprawdzanie w przeglądarce działają na lokalnej bazie użytkownika, więc nie
+  mogą jej zaśmiecać:
+  - **Stałe konta Claude'a:** jedno na rolę, `e2e.<rola>@claude.local` (np. `e2e.admin@claude.local`), imię
+    „Claude test <Rola>”. Domena `claude.local` mówi użytkownikowi, że to konta Claude'a do sprawdzania aplikacji.
+  - **Gdy dostęp nadaje administrator** (`user_modules`): dla ról, których to dotyczy, dwa konta zamiast jednego.
+    `e2e.<rola>.full@claude.local` ma wszystkie moduły (przy każdym uruchomieniu dostaje brakujące, więc nowy moduł od
+    razu jest dostępny), `e2e.<rola>.none@claude.local` nie ma żadnego. Testy modułu sprawdzają, że `full` go widzi
+    i używa, a `none` dostaje 403 i nie ma go w menu.
+  - **Gdy wiele firm:** konta są w firmie „Claude Firma A”, a ich kopie w drugiej firmie „Claude Firma B”, adres
+    `e2e.<rola>.b@claude.local` (`.full.b`, `.none.b` przy dostępie nadawanym). Na nich robione są próby cudzych
+    danych z `abuse.md`. Obu firm sprzątanie nie usuwa (nie mają przedrostka `E2E `).
+  - **Konto do wariantów** (gdy dostęp nadaje administrator albo administrator zmienia role):
+    `e2e.wariant@claude.local`, imię „Claude test wariant”. `accounts.ts` zakłada je bez modułów i z najniższą rolą,
+    a potem nie rusza jego uprawnień. Gdy aplikacja ma już ekran nadawania uprawnień, logujesz się na
+    `e2e.admin@claude.local`, w tym ekranie ustawiasz temu kontu sprawdzany wariant (np. tylko „Magazyn”), logujesz
+    się na nie i sprawdzasz menu, dostęp i 403. Uprawnienia zmieniasz tylko kontom `@claude.local`, nigdy prawdziwym
+    kontom użytkownika; wpisy w historii zmian o kontach Claude'a są w porządku. Testy automatyczne tego konta nie
+    używają, bo jego stan się zmienia.
+  - Zakłada je `npm run e2e:accounts` (`e2e/accounts.ts`): tworzy brakujące, istniejące zostawia (konto usunięte albo
+    zmienione przez użytkownika wraca do stanu z pliku), hasło z `E2E_PASSWORD` w `.env`; przy
+    `NODE_ENV=production` kończy się błędem i niczego nie zakłada. Wywołuje go też `e2e/global-setup.ts`. Testy
+    i sprawdzanie w przeglądarce logują się tylko na te konta. Nowa rola albo nowy wariant dostępu (z modułu albo ze
+    zgłoszenia) dopisuje swoje konta do `accounts.ts` w tym samym kroku planu.
+  - **`E2E_PASSWORD` to lokalne hasło testowe.** Możesz je odczytać z `.env` i wpisać w przeglądarce przy logowaniu
+    na konta `@claude.local`. To jedyny wyjątek od „hasła nigdy w rozmowie”; nie dotyczy prawdziwych kont ani
+    serwera. Na serwerze tych kont nie ma.
   - **Konta tymczasowe** tylko, gdy test sprawdza zakładanie konta albo potrzebuje świeżego (np. pierwsze logowanie
-    z hasłem tymczasowym): adres `e2e.tmp.<znacznik>@test.local`.
+    z hasłem tymczasowym): adres `e2e.tmp.<znacznik>@claude.local`.
   - **Dane testowe** (rekordy tworzone w E2E) mają nazwę z przedrostkiem `E2E ` (np. „E2E Klient”).
   - **Sprzątanie:** `e2e/global-teardown.ts` po testach, a `global-setup.ts` także na starcie (po przerwanym
-    przebiegu), usuwa konta `e2e.tmp.%@test.local` i dane z przedrostkiem `E2E `, w kolejności zależności (najpierw
+    przebiegu), usuwa konta `e2e.tmp.%@claude.local` i dane z przedrostkiem `E2E `, w kolejności zależności (najpierw
     dzieci, potem rodzic). Moduł, który w E2E tworzy dane, dopisuje ich sprzątanie do `global-teardown.ts` w swoim
     kroku planu. Sprzątanie działa tylko poza `NODE_ENV=production` i tylko po tych wzorcach.
   - Po `npm run test:e2e` lista użytkowników ma tylko stałe konta testowe i prawdziwe konta użytkownika.
@@ -674,6 +696,6 @@ w poleceniu, bez superpowers przechodzisz ją sam.
 - [ ] pliki przez `saveUpload` / `sendUpload`, pobieranie z kontrolą dostępu, tabela plików z kluczem obcym
 - [ ] testy dla każdej trasy i formularza, `npm run check` zielony
 - [ ] blok `describe('abuse')` z próbami z `abuse.md`, wynik w sekcji „Próby nadużyć” w `TESTS.md`
-- [ ] E2E logują się na stałe konta `e2e.<rola>@test.local`; konta `e2e.tmp.*` i dane `E2E …` z tego modułu znikają
+- [ ] E2E logują się na stałe konta `e2e.<rola>@claude.local` (z wariantami `full`, `none` i firmą B, gdy są); konta `e2e.tmp.*` i dane `E2E …` z tego modułu znikają
   w `global-teardown.ts`
 - [ ] `.env` nie jest w repo (`git check-ignore .env`)

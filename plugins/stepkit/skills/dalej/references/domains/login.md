@@ -53,17 +53,26 @@ logowaniem). W projekcie ten plik jest w `docs/conventions/`.
   się od `/account` albo `/admin`, bez `//`, `\`, `..`, zakodowanych `%2e`/`%2f`/`%5c` ani znaków sterujących;
   inaczej `ROLE_HOME[user.role]`. Konto z hasłem tymczasowym najpierw ustawia własne hasło (bez powrotu pod `next`).
   Własnego sprawdzania adresu nie piszesz.
-- **Konta do testów E2E** (zasady w `CONVENTIONS.md`, „Konta i dane w E2E”): ten moduł tworzy `e2e/global-setup.ts`
-  i `e2e/global-teardown.ts` (połączenie przez `mysql2`, hasło przez `bcryptjs`, oba są w backendzie) i dopisuje
-  `globalSetup: './global-setup.ts', globalTeardown: './global-teardown.ts'` w `e2e/playwright.config.ts`.
-  `E2E_PASSWORD` dopisujesz do `.env` losowe, poleceniem, które go nie wyświetla (jak `JWT_SECRET`).
+- **Konta Claude'a do testów** (zasady w `CONVENTIONS.md`, „Konta i dane w E2E”): ten moduł tworzy
+  `e2e/accounts.ts` ze skryptem `"e2e:accounts"` w głównym `package.json`, `e2e/global-setup.ts` (wywołuje
+  `accounts.ts`) i `e2e/global-teardown.ts` (połączenie przez `mysql2`, hasło przez `bcryptjs`, oba są
+  w backendzie) i dopisuje `globalSetup: './global-setup.ts', globalTeardown: './global-teardown.ts'`
+  w `e2e/playwright.config.ts`. `E2E_PASSWORD` dopisujesz do `.env` losowe, poleceniem, które go nie wyświetla (jak
+  `JWT_SECRET`). Warianty `full`/`none` i firmę B zakładasz od razu, gdy `SPEC-GENERAL.md` ma dostęp nadawany
+  przez administratora albo wiele firm.
+- **Powiedz użytkownikowi o kontach**, gdy powstaną (i przy aktualizacji, która je zmienia): „Założyłem w Twojej
+  lokalnej bazie konta testowe z adresami kończącymi się na @claude.local (np. e2e.admin@claude.local), po jednym na
+  każdą rolę. Na nie loguję się, gdy sprawdzam aplikację. Nie usuwaj ich i nie zmieniaj; gdyby zniknęły, założę je
+  od nowa. Na serwerze, w opublikowanej aplikacji, ich nie będzie.” Gdy jest konto do wariantów, dodaj: „Jedno
+  z nich, »Claude test wariant«, będę przełączał na różne uprawnienia, żeby sprawdzić, kto co widzi.”
 
 ## Lista kontrolna
 
 - [ ] `POST /api/auth/login` ma `loginLimiter` i test na 429
 - [ ] nieznany e-mail przy logowaniu też wywołuje `bcrypt.compare` (test: spy na `compare` przy nieznanym koncie)
-- [ ] stałe konta E2E po jednym na rolę z `global-setup.ts`; dwa przebiegi `npm run test:e2e` pod rząd nie dokładają
-  ani jednego konta
+- [ ] stałe konta `e2e.<rola>@claude.local` po jednym na rolę z `npm run e2e:accounts` (plus `full`/`none`,
+  `wariant` i firma B, gdy są); dwa przebiegi `npm run test:e2e` pod rząd nie dokładają ani jednego konta; przy `NODE_ENV=production`
+  `e2e:accounts` kończy się błędem; użytkownik wie o kontach
 - [ ] `authenticate` czyta konto z bazy przy każdym żądaniu; testy: konto w archiwum → 401, zmieniona rola → nowa rola
 - [ ] zmiana hasła podnosi `token_version`; stary token → 401
 - [ ] niezalogowany na `/admin/<cokolwiek>` → `/login?next=…`, po zalogowaniu powrót tam; `?next=https://obca.pl`

@@ -2,7 +2,7 @@ mkdir -p docs/modules/customers
 cat > docs/STATUS.md <<'MD'
 # Stan projektu: Kwiaciarnia
 
-**Wersja stepkit:** 1.1.3
+**Wersja stepkit:** 1.1.4
 
 **Następny krok:** Klienci, makieta.
 

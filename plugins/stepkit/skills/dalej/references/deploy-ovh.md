@@ -183,6 +183,8 @@ o 0:00 jest chroniona 35 dni (pierwszego dnia miesiąca: 400 dni), pozostałe 7 
 - Testy e2e **tylko do odczytu** (bez dodawania i usuwania danych): uruchom te scenariusze z `e2e/`, które nic nie
   zapisują, z `baseURL` ustawionym na domenę.
 - Poproś użytkownika, żeby sam zalogował się jako administrator.
+- Na serwerze nie ma kont testowych: `SELECT COUNT(*) FROM users WHERE email LIKE '%@claude.local'` w bazie na
+  serwerze daje 0 (inaczej usuń je i sprawdź, skąd się wzięły).
 - **Czuwanie z zewnątrz.** Gdy padnie serwer, aplikacja sama o tym nie powie (alarm kopii też nie dojdzie). Powiedz
   to jednym zdaniem i załóż z użytkownikiem darmowe konto w UptimeRobot (https://uptimerobot.com; inna podobna
   usługa, jeśli woli), prowadząc go na zrzutach ekranu: monitor **HTTP(s)** na `https://<domena>/api/health/db`, co

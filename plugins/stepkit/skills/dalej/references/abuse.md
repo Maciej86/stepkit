@@ -11,11 +11,12 @@ Pomijasz tylko to, czego moduł nie ma (np. statusów).
 
 ## Co próbujesz
 
-1. **Cudze dane.** Dwa konta tej samej roli (i dwie firmy, gdy jest ich wiele). Konto A odczytuje, edytuje,
+1. **Cudze dane.** Dwa konta tej samej roli (i dwie firmy, gdy jest ich wiele: konta `e2e.<rola>.b@claude.local`). Konto A odczytuje, edytuje,
    archiwizuje, usuwa i pobiera (pliki, PDF) każdy rodzaj rekordu konta B, podając jego identyfikator w adresie
    i w API → 404. Lista i wyszukiwarka konta A nie pokazują rekordów B, także przy filtrach i sortowaniu.
-2. **Wyższa rola.** Każda trasa modułu wywołana przez rolę z najmniejszymi uprawnieniami → 403. Adres ekranu dla
-   wyższej roli wpisany ręcznie w przeglądarce → przekierowanie albo komunikat, bez danych.
+2. **Wyższa rola.** Każda trasa modułu wywołana przez rolę z najmniejszymi uprawnieniami → 403 (przy dostępie
+   nadawanym także przez konto `none`, bez tego modułu). Adres ekranu dla wyższej roli wpisany ręcznie
+   w przeglądarce → przekierowanie albo komunikat, bez danych.
 3. **Podrobione pola.** W treści żądania dopisz pola, których formularz nie wysyła: właściciel, firma, rola,
    status, kwoty wyliczane, daty utworzenia i zatwierdzenia. Zapisany rekord ma wartości z sesji i z wyliczeń
    serwera, nie z żądania.

@@ -1,6 +1,6 @@
 # Stan projektu: Moja aplikacja
 
-**Wersja stepkit:** 1.1.3
+**Wersja stepkit:** 1.1.4
 
 **Następny krok:** Wpisz /stepkit:start, żeby zaplanować aplikację.
 

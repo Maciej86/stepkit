@@ -137,7 +137,7 @@
     <li><h3>Spec</h3><p>Dokładny opis, co moduł robi, zapisany w pliku.</p><span class="you">akceptujesz</span></li>
     <li><h3>Plan</h3><p>Małe kroki, każdy z testem, który sprawdzi, że działa.</p><span class="you">akceptujesz</span></li>
     <li><h3>Implementacja</h3><p>Najpierw test, potem kod. Na końcu przegląd kodu.</p><span class="you">odpoczywasz</span></li>
-    <li><h3>Testy</h3><p>Claude próbuje obejść uprawnienia, sam klika w aplikacji, a na koniec sprawdza moduł jeszcze raz z opisem, makietą i zasadami.</p><span class="you">sprawdzasz</span></li>
+    <li><h3>Testy</h3><p>Claude próbuje obejść uprawnienia, sam klika w aplikacji na własnych kontach testowych, po jednym na każdą rolę i poziom dostępu, a na koniec sprawdza moduł jeszcze raz z opisem, makietą i zasadami.</p><span class="you">sprawdzasz</span></li>
     <li><h3>Zamknięcie</h3><p>Zapis na GitHubie, do którego zawsze możesz wrócić.</p><span class="you">kolejny moduł</span></li>
   </ol>
 
@@ -175,7 +175,7 @@
   <p class="lede">Aplikację działającą w internecie, którą otwiera się w przeglądarce, także na telefonie: system dla firmy, panel klienta, usługę na abonament, rezerwacje albo zamówienia.</p>
   <div class="gets">
     <div style="--c:var(--m1)"><h3>Trzy części do wyboru</h3><p>Strona dla odwiedzających, konto użytkownika i panel administracyjny. Bierzesz tylko te, których potrzebujesz.</p></div>
-    <div style="--c:var(--m5)"><h3>Logowanie i role</h3><p>Administrator, kierownik, pracownik albo własne role. Każda widzi tylko to, co do niej należy.</p></div>
+    <div style="--c:var(--m5)"><h3>Logowanie i role</h3><p>Administrator, kierownik, pracownik albo własne role. Każda widzi tylko to, co do niej należy. Claude sprawdza to na swoich kontach testowych (adresy @claude.local), także zmieniając im uprawnienia jak prawdziwy administrator. Na serwerze tych kont nie ma.</p></div>
     <div style="--c:var(--m2)"><h3>Baza danych</h3><p>MySQL z poprawnymi powiązaniami, archiwum zamiast trwałego usuwania i, jeśli chcesz, historia „kto, co i kiedy zmienił”.</p></div>
     <div style="--c:var(--m3)"><h3>E-maile</h3><p>Na komputerze podgląd każdej wiadomości bez wysyłania, w internecie wysyłka przez Mailgun.</p></div>
     <div style="--c:var(--m4)"><h3>Testy</h3><p>Automatyczne testy kodu, formularzy i całych ścieżek w przeglądarce, uruchamiane jednym poleceniem.</p></div>

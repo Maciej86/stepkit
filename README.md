@@ -5,7 +5,7 @@
 **Zbuduj własną aplikację www z Claude, krok po kroku, bez programowania.**
 
 [![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-green.svg)](LICENSE)
-![Wersja](https://img.shields.io/badge/wersja-1.1.3-blue.svg)
+![Wersja](https://img.shields.io/badge/wersja-1.1.4-blue.svg)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)
 ![Język](https://img.shields.io/badge/język-polski-red.svg)
 
@@ -170,7 +170,9 @@ Aplikację zbudowaną krok po kroku według sprawdzonego procesu. W środku znaj
 
 - 🌐 **trzy części** (wybierasz, które są potrzebne): strona dla odwiedzających, konto użytkownika, panel
   administracyjny,
-- 🔐 **logowanie i role** (np. administrator, menadżer, pracownik), każda rola widzi tylko swoje,
+- 🔐 **logowanie i role** (np. administrator, menadżer, pracownik), każda rola widzi tylko swoje; Claude sprawdza to
+  na swoich kontach testowych (adresy @claude.local), także zmieniając im uprawnienia jak prawdziwy administrator,
+  a na serwerze tych kont nie ma,
 - 🗄️ **baza danych MySQL** z poprawnymi powiązaniami, archiwum zamiast twardego usuwania i (jeśli chcesz) historią
   „kto, co i kiedy zmienił”,
 - ✉️ **e-maile**: lokalnie podgląd w Mailpit, w internecie wysyłka przez Mailgun,
@@ -218,7 +220,7 @@ Claude'a**: instalujesz je raz i nie musisz się ich uczyć, a praca jest dzięk
 | [**Docker Desktop**](https://www.docker.com/products/docker-desktop) | „pudełko” z bazą danych, działa tak samo na Twoim komputerze i na serwerze |
 | [**Git**](https://git-scm.com/downloads) i [**GitHub**](https://github.com/signup) | punkty zapisu jak w grze: po każdej działającej części powstaje zapis, do którego zawsze wrócisz |
 | **superpowers** | sprawdzone sposoby pracy dla Claude'a: specyfikacja, plan, przegląd kodu |
-| **Playwright** | Claude sam klika w Twojej aplikacji i sprawdza, czy działa |
+| **Playwright** | Claude sam klika w Twojej aplikacji, logując się na swoje konta testowe, i sprawdza, czy działa |
 | **frontend-design** | wiedza projektanta: makiety i aplikacja wyglądają jak dopracowany produkt, nie jak szablon |
 
 ## 🔒 Bezpieczeństwo

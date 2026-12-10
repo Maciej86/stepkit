@@ -10,8 +10,14 @@ o przeklikanie `TESTS.md`.
 
 1. Upewnij się, że działają baza i aplikacja: `npm run db`, `npm run dev` (w tle). Adresy: aplikacja
    `http://localhost:5173` (albo `FRONTEND_PORT` z `.env`), makiety `http://localhost:5174`.
-2. Dla **każdej roli** z `TESTS.md` przejdź jej scenariusze krok po kroku: logowanie, kliknięcia, wypełnianie
-   formularzy (także błędnymi danymi), sprawdzenie komunikatów.
+2. Uruchom `npm run e2e:accounts` (zakłada brakujące konta testowe). Logujesz się **tylko** na konta
+   `e2e.*@claude.local` (`CONVENTIONS.md`, „Konta i dane w E2E”), hasłem `E2E_PASSWORD` odczytanym z `.env`. Nie
+   logujesz się na prawdziwe konta użytkownika i nie prosisz o jego hasło. Dla **każdej roli** z `TESTS.md` (przy
+   dostępie nadawanym: konta `full` i `none`, przy wielu firmach: także firma B) przejdź jej scenariusze krok po
+   kroku: logowanie, kliknięcia, wypełnianie formularzy (także błędnymi danymi), sprawdzenie komunikatów.
+   Gdy moduł zależy od nadanego dostępu, a aplikacja ma już ekran nadawania uprawnień: sprawdź na koncie
+   `e2e.wariant@claude.local` co najmniej jeden wariant mieszany (ten moduł z jednym innym i ten inny bez tego
+   modułu), nadając go przez ekran administratora, nie w bazie.
 3. Po każdym ekranie modułu: `browser_snapshot` albo zrzut ekranu i `browser_console_messages`. Każdy błąd w konsoli
    to usterka do naprawy.
 4. Porównaj z makietą tego modułu (`http://localhost:5174`): układ i teksty mają się zgadzać, chyba że `QUESTIONS.md`
