@@ -34,3 +34,6 @@ Lista „zgodne / do poprawy” z plikiem i linią. Wszystko, co nie zmienia ust
 zmienia działanie), według „Wspólne zamiast kopii” także w makietach. O odstępstwa, które wymagają zmiany specu,
 pytasz użytkownika. Potem jedno zdanie do użytkownika: „Zanim oddam moduł, sprawdziłem go jeszcze raz z opisem,
 makietą i zasadami: <co poprawiłem albo „wszystko się zgadza”>.” Dopiero wtedy prosisz o przejście `TESTS.md`.
+
+Gdy po `TESTS.md` użytkownik zgłasza poprawki, a choć jedna zmienia działanie, przed ponownym przejściem `TESTS.md`
+zaproponuj przegląd tych zmian według „Ponowny przegląd kodu” w `changes.md`.

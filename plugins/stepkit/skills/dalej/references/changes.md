@@ -48,7 +48,8 @@ Nie wiesz, który to rodzaj → zapytaj jednym pytaniem z propozycjami a/b.
   3. Użytkownik sprawdza w przeglądarce; zmianę ustaleń dopisz do `SPEC.md` tego modułu. Gdy zmiana dotyczy klocka
      z `common/`, trasy albo uprawnień zrobionego modułu, popraw też `docs/COMPONENTS.md`, `docs/API.md` albo
      `docs/ROLES.md` (`document-templates.md`) i `npm run check`.
-  4. Zapis „Poprawka: <co>” i `git push`. Po publikacji przypomnij o „wgraj nową wersję”.
+  4. Zapis „Poprawka: <co>” i `git push`. Zmiana działania → najpierw propozycja przeglądu („Ponowny przegląd kodu”
+     niżej). Po publikacji przypomnij o „wgraj nową wersję”.
 
   Gdy jakiś moduł jest `w toku`, dopisz ją w `docs/FIXES.md` (data, rodzaj, co jednym zdaniem, moduł, `czeka`) i zrób
   zaraz po jego zamknięciu, chyba że użytkownik chce teraz. Nigdy do `IDEAS.md`: tam są tylko pomysły „na kiedyś”,
@@ -68,6 +69,34 @@ Nie wiesz, który to rodzaj → zapytaj jednym pytaniem z propozycjami a/b.
     historia umów”.
 - **Zmiana bieżącego:** to zmiana ustaleń. Powiedz, co zmieni się w planie, i po „tak” zapisz w `SPEC.md` i `PLAN.md`
   modułu.
+
+## Ponowny przegląd kodu
+
+**Zmiana działania** to poprawka, która zmienia choć jedną z tych rzeczy:
+- obliczenia, kwoty, płatności, rabaty, podatki, daty i terminy;
+- warunki i statusy (kiedy coś wolno, w jakiej kolejności, co się dzieje po czym);
+- uprawnienia, role, logowanie, sesje, dane innych firm;
+- trasy API, walidację w `shared/`, migracje bazy, zadania w tle, wysyłkę e-maili;
+- wspólny klocek z `common/` używany przez więcej niż jeden moduł.
+
+**Zmiana wyglądu** to kolory, teksty, tłumaczenia, ikony, odstępy, układ i kolejność pól albo kolumn. Taka zmiana nie
+wymaga przeglądu.
+
+**Kiedy proponujesz.** Nie po każdej poprawce, tylko w naturalnym miejscu, gdy od ostatniego przeglądu weszła choć
+jedna zmiana działania:
+1. w module `w toku`: po poprawkach użytkownika z `TESTS.md`, zanim poprosisz go o ponowne przejście `TESTS.md`;
+2. po ostatniej poprawce z `FIXES.md`, zanim zaczniesz następny moduł (`SKILL.md` §2);
+3. w `/stepkit:zglos`: po „działa” od użytkownika, przed „wgraj nową wersję”.
+
+Jedno zdanie z powodem: „Zmieniliśmy <co, np. sposób liczenia rat>. Polecam jeszcze raz przejrzeć kod tych zmian,
+zanim pójdą dalej (kilka minut). Zrobić teraz?”. Przy pieniądzach, uprawnieniach i danych innych firm dopisz
+*(polecam)*. Przy pozostałych zmianach działania tylko proponujesz. Odmowa → nie pytasz ponownie o te same zmiany.
+
+**Zakres.** Tylko zmiany od ostatniego przeglądu: `git diff <commit „Przegląd kodu: <moduł>”>..HEAD`. Gdy takiego
+commitu nie ma, od przeglądu po implementacji. Recenzent jak w `final-review.md`: świeży, bez wniosków z tej
+rozmowy, z listą kontrolną z `code-conventions.md` i plików z kolumny „Wzorce” modułu. Dostaje też `SPEC.md`, bo przy
+zmianie logiki ma sprawdzić, czy spec został dopisany. Poprawki z testem, `npm run check`, zapis „Przegląd kodu:
+<moduł>”.
 
 ## 4. Zakończenie
 

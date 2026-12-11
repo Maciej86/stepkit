@@ -4,6 +4,14 @@ Najnowsza wersja na górze. Aktualizacja pluginu w Claude Code: `/plugin marketp
 `/reload-plugins`. Gdy przy wersji jest „Projekt wymaga aktualizacji: tak”, przy następnym `/stepkit:dalej` Claude sam
 powie, co trzeba przenieść do Twojego projektu, i zrobi to po Twojej zgodzie.
 
+## 1.1.5
+
+- Gdy po testach albo w poprawkach zmienia się sposób działania aplikacji (obliczenia, płatności, statusy,
+  uprawnienia, baza), Claude proponuje jeszcze raz przejrzeć kod tych zmian, zanim pójdą dalej. Przy zmianach
+  wyglądu, takich jak kolor czy tekst, nie pyta.
+
+Projekt wymaga aktualizacji: nie
+
 ## 1.1.4
 
 - Claude zakłada w lokalnej bazie konta testowe z adresami `@claude.local`, po jednym na każdą rolę (przy dostępie

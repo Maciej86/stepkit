@@ -2,7 +2,7 @@ mkdir -p docs
 cat > docs/STATUS.md <<'MD'
 # Stan projektu: Sklep
 
-**Wersja stepkit:** 1.1.4
+**Wersja stepkit:** 1.1.5
 
 **Następny krok:** Klienci: spec.
 

@@ -60,6 +60,8 @@ Dokładnie w tej kolejności:
    „Drobna zmiana” w `references/changes.md` (porządki według „Wspólne zamiast kopii” w `references/code-conventions.md`).
    Na początku jedno zdanie: „Zanim zaczniemy <następny moduł>, robię odłożone poprawki: <lista po jednym zdaniu>.”
    Po każdej: status `zrobione <data>`, zapis w git. Moduł wybierasz (punkty 3–5) dopiero, gdy żadna nie czeka.
+   Gdy choć jedna poprawka zmieniła działanie, po ostatniej zaproponuj przegląd według „Ponowny przegląd kodu”
+   w `references/changes.md`.
    Poprawki i następny moduł to jedna rozmowa: po ostatniej poprawce (i „działa” od użytkownika, gdy coś sprawdzał
    w przeglądarce) od razu zaczynasz moduł, bez `/clear`. Nową rozmowę proponujesz tylko wtedy, gdy ta zrobiła się
    bardzo długa. Brak pliku = brak poprawek.
